@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts: two families only, loaded locally via @fontsource-variable */
+  --font-display: "Merriweather Variable", "Merriweather", Georgia, serif;   /* titles, stamps, big numbers */
+  --font-sans:    "Manrope Variable", "Manrope", system-ui, sans-serif;      /* everything else */
+
+  /* Surfaces: faint plum tint, elevation = lightness steps */
+  --color-base:    #0E0B10; /* page background */
+  --color-raised:  #17131B; /* cards, panels */
+  --color-overlay: #211B27; /* menus, dialogs, popovers */
+
+  /* Smoked obsidian glass surfaces */
+  --color-smoke:        #17131BB8; /* translucent smoked obsidian */
+  --color-smoke-hover:  #211B27CC; /* subtle color lift on hover */
+  --color-smoke-active: #141018D9; /* quiet pressed surface */
+
+  /* Text */
+  --color-ink:        #EFE9EE; /* primary (about 15:1 on base) */
+  --color-ink-muted:  #B8AEBC; /* secondary (about 9:1 on base) */
+  --color-ink-subtle: #9A8FA0; /* metadata only (about 5.5:1 on base) */
+
+  /* Velvet cherry */
+  --color-cherry:        #B81F4A; /* primary actions, active urgency, decor; ink on it ~5.3:1 */
+  --color-cherry-hover:  #CC2A57; /* subtle hover/pressed state of cherry fills */
+  --color-cherry-bright: #E8577D; /* cherry as text, icons, borders on dark (~5.7:1) */
+  --color-cherry-wash:   #2A1220; /* tinted background for contraband highlights */
+
+  /* Meaning colors: one job each */
+  --color-seized:     #66D4A0; /* seizure, customs stamp, points gained */
+  --color-penalty:    #F2B35E; /* false alarm, embargo alert, smoke bomb, points lost */
+  --color-on-seized:  #0E0B10; /* text on seized or penalty fills */
+
+  /* Lines (strictly 1px delicate hairlines) */
+  --color-line:        #EFE9EE1A; /* hairlines, about 10% */
+  --color-line-hover:  #EFE9EE2B; /* subtle hover hairline, about 17% */
+  --color-line-strong: #EFE9EE33; /* card borders, about 20% */
+  --color-rule:        #EFE9EE66; /* section rules, about 40% */
+
+  /* Radius (strictly md across UI primitives) */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Elevation (tinted, never pure black) */
+  --shadow-card:        inset 0 1px 0 #EFE9EE0F, 0 8px 24px #06040A99;
+  --shadow-raised:      inset 0 1px 0 #EFE9EE14, 0 16px 40px #06040AB3;
+  --shadow-smoke:       inset 0 1px 0 #EFE9EE12, 0 8px 24px #06040A80;
+  --shadow-smoke-hover: inset 0 1px 0 #EFE9EE1C, 0 8px 24px #06040A99;
+
+  /* Type roles */
+  --text-display: clamp(2.25rem, 4.2vw, 4rem);
+  --text-title:   clamp(1.5rem, 2.2vw, 2.25rem);
+  --text-card:    clamp(1.25rem, 1.6vw, 1.75rem);
+  --text-body:    1.0625rem;
+  --text-label:   0.75rem;
+}
+
+@layer base {
+  :root {
+    /* Nucleo Glass icon palette mapped to theme tokens */
+    --nc-gradient-1-color-1: var(--color-cherry-bright);
+    --nc-gradient-1-color-2: var(--color-cherry);
+    --nc-gradient-2-color-1: color-mix(in srgb, var(--color-ink) 54%, transparent);
+    --nc-gradient-2-color-2: color-mix(in srgb, var(--color-ink-muted) 34%, transparent);
+    --nc-light: var(--color-ink);
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--color-base);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums; /* steady timer and score digits */
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background-color: var(--color-cherry-wash);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase metadata ("ROUND 3", "SMUGGLER", "EMBARGO") */
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-subtle);
+  }
+
+  /* Shared smoked obsidian glass material for related UI primitives */
+  .surface-obsidian {
+    background-color: var(--color-smoke);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink) 4%, transparent) 0%,
+      transparent 100%
+    );
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-smoke);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition:
+      background-color 180ms ease-out,
+      border-color 180ms ease-out,
+      box-shadow 180ms ease-out,
+      color 180ms ease-out;
+  }
+
+  .surface-obsidian:where(:not(:disabled):not([aria-disabled="true"])):hover {
+    background-color: var(--color-smoke-hover);
+    border-color: var(--color-line-hover);
+    box-shadow: var(--shadow-smoke-hover);
+  }
+
+  /* Semantic Nucleo Glass icon overrides */
+  .icon-glass-on-cherry {
+    --nc-gradient-1-color-1: var(--color-ink);
+    --nc-gradient-1-color-2: var(--color-ink-muted);
+    --nc-gradient-2-color-1: color-mix(in srgb, var(--color-ink) 45%, transparent);
+    --nc-gradient-2-color-2: color-mix(in srgb, var(--color-cherry-wash) 45%, transparent);
+    --nc-light: var(--color-ink);
+  }
+
+  .icon-glass-seized {
+    --nc-gradient-1-color-1: var(--color-seized);
+    --nc-gradient-1-color-2: color-mix(in srgb, var(--color-seized) 65%, var(--color-base));
+  }
+
+  .icon-glass-penalty {
+    --nc-gradient-1-color-1: var(--color-penalty);
+    --nc-gradient-1-color-2: color-mix(in srgb, var(--color-penalty) 65%, var(--color-base));
+  }
+}
