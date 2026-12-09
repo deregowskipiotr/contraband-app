@@ -121,7 +121,6 @@ export const copy = {
     liveBadge: 'Live Crossing',
     sceneHeading: 'Shared Scene',
     yourRoleLabel: 'Your Role',
-    partnerRoleLabel: 'Partner Role',
     openingLineLabel: 'Opening Line',
     grammarFocusLabel: 'Focus',
     readyButton: "I'm ready",

@@ -19,10 +19,12 @@ CONTRABAND uses Supabase Anonymous Sign-Ins so each browser gets a real cryptogr
 
 ## 2. Apply Migrations
 
-Run the two migration files in order inside the **Supabase SQL Editor** (or via Supabase CLI `supabase db push`):
+Run the four migration files in order inside the **Supabase SQL Editor** (each is under 18 KB so it runs cleanly without dashboard query truncation):
 
 1. `supabase/migrations/0001_cb_schema_and_rls.sql`
-2. `supabase/migrations/0002_cb_rpc_functions.sql`
+2. `supabase/migrations/0002_cb_rpc_core.sql`
+3. `supabase/migrations/0003_cb_rpc_gameplay.sql`
+4. `supabase/migrations/0004_cb_rpc_timers_and_grants.sql`
 
 Both migrations are idempotent for tables/indexes/policies/functions and add `public.cb_rooms` and `public.cb_round_cards` to the `supabase_realtime` publication.
 

@@ -43,9 +43,12 @@ If `VITE_ROOM_BACKEND` is omitted, the app defaults to the `local` adapter.
 All tables, indexes, RLS policies, Realtime channels, and RPC functions use the `cb_` prefix (`cb_rooms`, `cb_round_cards`, `cb_create_room`, etc.) so they coexist safely in an existing Supabase project.
 
 1. In Supabase Dashboard -> **Authentication -> Sign In / Providers**, enable **Anonymous Sign-Ins**.
-2. Run [0001_cb_schema_and_rls.sql](supabase/migrations/0001_cb_schema_and_rls.sql) in the SQL Editor.
-3. Run [0002_cb_rpc_functions.sql](supabase/migrations/0002_cb_rpc_functions.sql) in the SQL Editor.
-4. Optionally run [smoke.sql](supabase/tests/smoke.sql) (rolled back automatically) to verify RLS secrecy.
+2. Run these four migration files in order in the SQL Editor:
+   - [0001_cb_schema_and_rls.sql](supabase/migrations/0001_cb_schema_and_rls.sql)
+   - [0002_cb_rpc_core.sql](supabase/migrations/0002_cb_rpc_core.sql)
+   - [0003_cb_rpc_gameplay.sql](supabase/migrations/0003_cb_rpc_gameplay.sql)
+   - [0004_cb_rpc_timers_and_grants.sql](supabase/migrations/0004_cb_rpc_timers_and_grants.sql)
+3. Optionally run [smoke.sql](supabase/tests/smoke.sql) (rolled back automatically) to verify RLS secrecy.
 
 Full security details and SQL parity checklist: [docs/supabase.md](docs/supabase.md).
 
