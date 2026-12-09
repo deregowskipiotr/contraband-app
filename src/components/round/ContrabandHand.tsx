@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { IconClipboardCheck, IconEye, IconLock } from 'nucleo-glass';
 
 import { copy } from '@/copy';
@@ -18,6 +19,7 @@ export const ContrabandHand = ({
   onToggleSmuggled,
 }: ContrabandHandProps) => {
   const baseId = useId().replace(/:/g, '');
+  const prefersReduced = useReducedMotion();
 
   return (
     <section
@@ -32,7 +34,7 @@ export const ContrabandHand = ({
             aria-hidden="true"
             className="shrink-0"
           />
-          <h2 className="font-display text-base font-bold text-ink">
+          <h2 className="font-display text-body font-bold text-ink">
             {copy.round.privateHoldHeading}
           </h2>
         </div>
@@ -52,14 +54,14 @@ export const ContrabandHand = ({
               className={[
                 'surface-obsidian flex flex-col gap-1.5 rounded-sm px-4 py-3',
                 isSeized
-                  ? 'border-seized/45'
+                  ? 'surface-obsidian-seized'
                   : isSmuggled
-                    ? 'border-line-strong'
+                    ? 'surface-obsidian-strong'
                     : '',
               ].join(' ')}
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-display text-base font-bold leading-snug text-ink">
+                <p className="font-display text-body font-bold leading-snug text-ink">
                   {card.phrase}
                 </p>
 
@@ -104,7 +106,12 @@ export const ContrabandHand = ({
       </div>
 
       {wiretappedCards.length > 0 && (
-        <div className="rounded-sm border border-cherry-bright/45 bg-cherry-wash/75 px-4 py-3">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: prefersReduced ? 0 : 0.2, ease: 'easeOut' }}
+          className="rounded-sm border border-cherry-bright/45 bg-cherry-wash/75 px-4 py-3"
+        >
           <div className="mb-1.5 flex items-center gap-2">
             <IconEye
               size={16}
@@ -126,7 +133,7 @@ export const ContrabandHand = ({
               <p className="text-xs text-ink-muted">{card.definition}</p>
             </div>
           ))}
-        </div>
+        </motion.div>
       )}
     </section>
   );

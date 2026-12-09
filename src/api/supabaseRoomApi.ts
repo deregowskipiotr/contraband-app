@@ -436,6 +436,8 @@ export const createSupabaseRoomApi = (
       let closed = false;
       let channel: RealtimeChannel | null = null;
       let lastPartnerOnline: boolean | null = null;
+      let refetchInFlight = false;
+      let refetchQueued = false;
 
       const emitPresence = (activeChannel: RealtimeChannel): void => {
         if (closed) {
@@ -454,15 +456,25 @@ export const createSupabaseRoomApi = (
         if (closed) {
           return;
         }
+        if (refetchInFlight) {
+          refetchQueued = true;
+          return;
+        }
+        refetchInFlight = true;
         try {
-          const data = await invokeRpc<RawRpcSnapshot | null>('cb_get_room', {
-            p_code: code,
-          });
-          if (!closed && data) {
-            handlers.onSnapshot(mapRpcSnapshot(data).snapshot);
-          }
+          do {
+            refetchQueued = false;
+            const data = await invokeRpc<RawRpcSnapshot | null>('cb_get_room', {
+              p_code: code,
+            });
+            if (!closed && data) {
+              handlers.onSnapshot(mapRpcSnapshot(data).snapshot);
+            }
+          } while (!closed && refetchQueued);
         } catch {
           // Transient fetch failures recover on the next event or reconnect.
+        } finally {
+          refetchInFlight = false;
         }
       };
 

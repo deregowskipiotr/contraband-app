@@ -41,7 +41,7 @@ export const PassportControlScreen = ({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="mt-1 font-display text-[length:var(--text-title)] font-bold text-ink outline-none"
+              className="mt-1 font-display text-title font-bold text-ink outline-none"
             >
               {copy.passport.heading}
             </h1>
@@ -72,7 +72,7 @@ export const PassportControlScreen = ({
               key={step.title}
               className="surface-obsidian flex flex-col gap-2 rounded-sm p-5"
             >
-              <h2 className="font-display text-base font-bold text-ink">
+              <h2 className="font-display text-body font-bold text-ink">
                 {step.title}
               </h2>
               <p className="text-sm leading-relaxed text-ink-muted">{step.body}</p>

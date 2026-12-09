@@ -245,6 +245,14 @@ export const RoundScreen = ({
         </div>
       </div>
 
+      <span className="sr-only" aria-live="polite">
+        {room.inspection
+          ? copy.a11y.inspectionCalled
+          : room.smokeBomb
+            ? copy.a11y.smokeBombActive
+            : ''}
+      </span>
+
       <InspectionModal
         inspection={room.inspection}
         myRole={role}

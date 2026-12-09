@@ -43,7 +43,7 @@ export const ScoreBoard = ({
     {multiplier > 1 && (
       <>
         <span aria-hidden="true" className="h-3.5 w-px bg-line-strong" />
-        <span className="rounded-sm border border-cherry-bright/45 bg-cherry-wash px-1.5 py-0.5 text-[10px] font-bold tracking-[0.1em] uppercase text-cherry-bright">
+        <span className="rounded-sm border border-cherry-bright/45 bg-cherry-wash px-1.5 py-0.5 text-[10px] font-bold tracking-widest uppercase text-cherry-bright">
           {copy.masthead.multiplierBadge}
         </span>
       </>

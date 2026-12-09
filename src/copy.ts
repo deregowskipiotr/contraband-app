@@ -1,4 +1,4 @@
-import type { AppErrorCode, PauseReason, Phase, Role, RoundNumber } from '@/domain/types';
+import type { AppErrorCode, PauseReason, PowerType, Role, RoundNumber } from '@/domain/types';
 
 export const copy = {
   brand: {
@@ -172,18 +172,85 @@ export const copy = {
     stampSkipButton: 'Missed / Resume round',
     stampWaitingTeacher: 'Waiting for Teacher to confirm the Customs Stamp...',
   },
-  pendingTask6: {
-    heading: (phase: Phase) =>
-      phase === 'round_summary'
-        ? 'Round Summary'
-        : phase === 'black_market'
-          ? 'The Black Market'
-          : phase === 'last_crossing'
-            ? 'The Last Crossing'
-            : 'Session Debrief',
-    body: 'This segment screen will be built in Task 6. You can advance or leave the room below.',
-    continueButton: 'Continue to next segment',
-    leaveButton: 'Leave room',
+  roundSummary: {
+    eyebrow: (roundNumber: RoundNumber) => `Round ${roundNumber} Debrief`,
+    heading: (title: string) => `${title} — Cleared`,
+    smuggledHeading: 'Smuggled Past Customs',
+    smuggledEmpty: 'No unseized phrases were smuggled past customs this round.',
+    seizedHeading: 'Seized at the Border',
+    seizedEmpty: 'No contraband was seized this round.',
+    ledgerHeading: 'Round Score Ledger',
+    ledgerEmpty: 'No points changed hands this round.',
+    disputeHeading: 'Dispute Verification (Teacher)',
+    disputeHint: 'Need to settle a question about an unrevealed card from this round?',
+    revealButton: 'Reveal card',
+    readyNextRound: (nextRound: number) => `Ready for Round ${nextRound}`,
+    readyBlackMarket: 'Enter The Black Market',
+    readyLastCrossing: 'Enter The Last Crossing',
+    waitingPartner: 'Waiting for partner...',
+    seizedBy: (role: Role) => `Seized by ${role === 'teacher' ? 'Teacher' : 'Student'}`,
+    carriedBy: (role: Role) => `Carried by ${role === 'teacher' ? 'Teacher' : 'Student'}`,
+  },
+  blackMarket: {
+    eyebrow: '0:28 — Intermission',
+    heading: 'The Black Market',
+    lead: 'Spend points earned in Rounds 1-3 on one-use powers for Rush Hour and Lockdown. Each power can be purchased once per player.',
+    availablePoints: 'Your available points',
+    purchasedBadge: 'Purchased',
+    buyButton: (cost: number) => `Purchase (${cost} pts)`,
+    cannotAfford: 'Not enough points',
+    readyButton: 'Ready for Round 4',
+    waitingPartner: 'Waiting for partner...',
+    powers: {
+      wiretap: {
+        name: 'Wiretap',
+        cost: 4,
+        description:
+          "Secretly reveals one of your opponent's contraband cards as soon as Round 4 starts.",
+      },
+      smoke_bomb: {
+        name: 'Smoke Bomb',
+        cost: 2,
+        description:
+          'Deploy once in Round 4 or 5 to force a sudden 30-second topic change.',
+      },
+      decoy: {
+        name: 'Decoy',
+        cost: 2,
+        description:
+          'Passive shield that cancels your next false-alarm penalty so you can bluff safely.',
+      },
+    } satisfies Record<PowerType, { name: string; cost: number; description: string }>,
+  },
+  lastCrossing: {
+    eyebrow: '0:47 — Cooperative Finale',
+    heading: 'The Last Crossing',
+    lead: 'Stop competing and build one improvised story together from the opening line below. Reuse every collected phrase naturally for +1 each, and earn +3 each if you clear the entire list.',
+    openingLineLabel: 'Shared Opening Line',
+    progressLabel: (used: number, total: number) => `${used} of ${total} items used`,
+    borderBreachedBanner: 'Border Breached — +3 bonus awarded to both players.',
+    fallbackNotice:
+      'No items were seized during Rounds 1-5, so 4 recovered phrases have been pulled for the cooperative finale.',
+    usedBy: (role: Role) => `Used by ${role === 'teacher' ? 'Teacher' : 'Student'}`,
+    markStudent: 'Student +1',
+    markTeacher: 'Teacher +1',
+    finishButton: 'Finish & Debrief',
+  },
+  debrief: {
+    eyebrow: '0:56 — Final Debrief',
+    heading: 'Crossing Complete',
+    lead: 'Points are playful; the real prize is the vocabulary you caught and reused in live conversation.',
+    finalScoresHeading: 'Final Tally',
+    seizedGoodsHeading: 'Seized Goods Vocabulary List',
+    seizedGoodsFallbackHeading: 'Collected Session Vocabulary',
+    seizedGoodsEmpty: 'No vocabulary items were recorded in this session.',
+    copyVocabButton: 'Copy vocabulary list',
+    copiedVocabButton: 'Vocabulary copied',
+    feedbackHeading: 'Teacher Feedback Notes (Local)',
+    feedbackPlaceholder:
+      'Optional notes on strong expressions, pronunciation wins, or follow-up phrases. Included when you copy the vocabulary list.',
+    reusedInFinale: 'Reused in finale',
+    leaveRoom: 'Leave room',
   },
   closed: {
     eyebrow: 'Border Closed',

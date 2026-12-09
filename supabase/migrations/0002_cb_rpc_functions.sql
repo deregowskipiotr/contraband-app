@@ -999,7 +999,7 @@ begin
   into v_idx, v_matched_word
   from jsonb_array_elements(v_room.embargo_words) with ordinality as t(elem, ord)
   where lower(elem ->> 'word') = v_target
-    and (elem -> 'caughtBy') = 'null'::jsonb
+    and (elem ->> 'caughtBy') is null
   limit 1;
 
   if v_idx is null or v_idx < 0 then

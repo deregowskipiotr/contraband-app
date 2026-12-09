@@ -24,8 +24,8 @@ export interface ControlsMenuProps {
 const itemClassName = [
   'flex w-full cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2 text-left text-sm text-ink-muted outline-none',
   'transition-colors duration-150 ease-out',
-  'data-[highlighted]:bg-smoke-hover data-[highlighted]:text-ink',
-  'data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+  'data-highlighted:bg-smoke-hover data-highlighted:text-ink',
+  'data-disabled:pointer-events-none data-disabled:opacity-40',
 ].join(' ');
 
 export const ControlsMenu = ({

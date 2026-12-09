@@ -51,11 +51,11 @@ export const LandingScreen = ({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-[length:var(--text-display)] font-bold tracking-[-0.02em] text-ink outline-none"
+          className="font-display text-display font-bold tracking-[-0.02em] text-ink outline-none"
         >
           {copy.brand.wordmark}
         </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-ink-muted">
+        <p className="max-w-2xl text-body leading-relaxed text-ink-muted">
           {copy.brand.tagline}
         </p>
       </header>
@@ -92,7 +92,7 @@ export const LandingScreen = ({
                           : 'border-line bg-base/50 text-ink-muted hover:border-line-hover hover:text-ink',
                       ].join(' ')}
                     >
-                      <span className="font-display text-base font-bold text-ink">
+                      <span className="font-display text-body font-bold text-ink">
                         {copy.roles[roleOption]}
                       </span>
                       <span className="text-xs leading-relaxed text-ink-muted">

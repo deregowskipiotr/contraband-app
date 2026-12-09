@@ -21,9 +21,9 @@
   --color-ink-subtle: #9A8FA0; /* metadata only (about 5.5:1 on base) */
 
   /* Velvet cherry */
-  --color-cherry:        #B81F4A; /* primary actions, active urgency, decor; ink on it ~5.3:1 */
-  --color-cherry-hover:  #CC2A57; /* subtle hover/pressed state of cherry fills */
-  --color-cherry-bright: #E8577D; /* cherry as text, icons, borders on dark (~5.7:1) */
+  --color-cherry:        #B81F4A; /* primary actions, active urgency, decor; ink on it ~5.27:1 */
+  --color-cherry-hover:  #C52653; /* subtle hover/pressed state of cherry fills (~4.65:1) */
+  --color-cherry-bright: #E8577D; /* cherry as text, icons, borders on dark (~5.67:1) */
   --color-cherry-wash:   #2A1220; /* tinted background for contraband highlights */
 
   /* Meaning colors: one job each */
@@ -128,8 +128,7 @@
       color-mix(in srgb, var(--color-ink) 4%, transparent) 0%,
       transparent 100%
     );
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--surface-border, var(--color-line));
     box-shadow: var(--shadow-smoke);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
@@ -142,8 +141,18 @@
 
   .surface-obsidian:where(:not(:disabled):not([aria-disabled="true"])):hover {
     background-color: var(--color-smoke-hover);
-    border-color: var(--color-line-hover);
+    border-color: var(--surface-border-hover, var(--color-line-hover));
     box-shadow: var(--shadow-smoke-hover);
+  }
+
+  .surface-obsidian-seized {
+    --surface-border: color-mix(in srgb, var(--color-seized) 45%, transparent);
+    --surface-border-hover: color-mix(in srgb, var(--color-seized) 60%, transparent);
+  }
+
+  .surface-obsidian-strong {
+    --surface-border: var(--color-line-strong);
+    --surface-border-hover: var(--color-rule);
   }
 
   /* Semantic Nucleo Glass icon overrides */

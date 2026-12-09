@@ -33,7 +33,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 
 const sizeClasses: Record<ButtonSize, string> = {
   md: 'min-h-11 gap-2.5 px-5 py-2.5 text-sm',
-  lg: 'min-h-12 gap-3 px-6 py-3 text-base',
+  lg: 'min-h-12 gap-3 px-6 py-3 text-body',
 };
 
 export const Button = ({
