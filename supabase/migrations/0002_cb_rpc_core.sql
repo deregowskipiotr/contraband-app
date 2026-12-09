@@ -278,7 +278,7 @@ begin
         calls_left_teacher = 3,
         calls_left_student = 4,
         clean_getaways_used = 0,
-        embargo_words = public.cb_embargo_for_round(v_room.embargo_sets, 4),
+        embargo_words = public.cb_embargo_for_round(v_room.embargo_sets, 4::smallint),
         inspection = null,
         smoke_bomb = null,
         rev = rev + 1,
