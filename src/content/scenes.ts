@@ -2,123 +2,183 @@ import type { SceneDef } from '@/domain/types';
 
 export const SCENES: readonly SceneDef[] = [
   {
-    id: 'lost-property-office',
-    title: 'The Lost Property Office',
+    id: 'unusual-holiday-plan',
+    title: 'The Unusual Holiday Plan',
     setting:
-      'A quiet railway station desk at dusk. An unusual umbrella was handed in twenty minutes ago.',
+      'Summer is coming and you are talking about your next holiday. Instead of a normal beach resort, the chat turns to a cheap, slightly ridiculous trip like rainy camping or a tiny village with no Wi-Fi.',
     roles: {
       student:
-        'You lost a slightly haunted umbrella and need to prove it belongs to you.',
+        'You are genuinely happy and excited about this unusual holiday idea — explain why it sounds great and talk freely about what makes a good trip for you.',
       teacher:
-        'You are the methodical clerk who refuses to release anything without exact details.',
+        'You are totally unimpressed and love comfort — react with playful skepticism and ask why anyone would spend their free days like that.',
     },
     openingLine:
-      'Good evening. Before I check the back shelf, what makes this umbrella unmistakably yours?',
-    grammarFocus: 'Describing objects, past tenses',
+      "Wait — you're seriously thinking about skipping a normal holiday for something like that? Tell me what you have in mind.",
+    grammarFocus: 'Future plans, opinions, agreeing and disagreeing',
   },
   {
-    id: 'emergency-town-meeting',
-    title: 'Emergency Town Meeting',
+    id: 'last-minute-christmas',
+    title: 'Last-Minute Christmas Shopping',
     setting:
-      'A crowded parish hall with lukewarm tea and a single item on the agenda: banning Tuesdays.',
+      'It is December 22nd in a crowded shopping mall. Every normal gift is sold out, and only strange leftover items remain on the shelves.',
     roles: {
       student:
-        'You proposed the motion and must convince the council to abolish Tuesday forever.',
+        "You forgot to buy a gift for your partner's parents and have 30 minutes before the shops close. Ask for advice and explain why usual ideas will not work.",
       teacher:
-        'You are a skeptical resident demanding practical answers about calendars and deliveries.',
+        'You are a brutally honest friend who suggests slightly ridiculous leftover gifts and asks awkward questions about the family.',
     },
     openingLine:
-      'Order, please. You have the floor to explain why Tuesday has finally crossed the line.',
-    grammarFocus: 'Opinions, persuading',
+      'Just so you know, they sold out of candles, socks, and wine an hour ago — who are you shopping for?',
+    grammarFocus: 'Giving advice, making excuses, shopping',
   },
   {
-    id: 'apology-hotline',
-    title: 'The Apology Hotline',
+    id: 'long-bar-queue',
+    title: 'The Long Bar Queue',
     setting:
-      'A late-night customer care line for diplomatic incidents caused by unruly animals.',
+      'Friday night at a busy pub. The queue for drinks has not moved in ten minutes, and you start chatting about annoying everyday habits that should be illegal.',
     roles: {
       student:
-        'You are calling to apologize formally on behalf of a very large, unrepentant goose.',
+        'You are in a chatty Friday mood — share your biggest everyday pet peeves and argue which tiny bad habit deserves a fine.',
       teacher:
-        'You are the hotline agent logging the damage and deciding whether the apology sounds sincere.',
+        'You playfully defend a few of those annoying habits and push the conversation into funny real-life examples.',
     },
     openingLine:
-      'Thank you for calling the Apology Hotline. Please walk me through what the goose did first.',
-    grammarFocus: 'Narrating events, explaining',
+      "At this speed, we'll get our drinks on Sunday. Rough week, or are you celebrating something?",
+    grammarFocus: 'Small talk, opinions, everyday complaints',
   },
   {
-    id: 'delayed-train-strangers',
-    title: 'Delayed Train, Two Strangers',
+    id: 'monday-morning-policy',
+    title: 'The 9 A.M. Monday Policy',
     setting:
-      'A regional train stopped in the middle of a misty field with no signal and one lukewarm thermos.',
+      'Monday morning at work with lukewarm coffee. Management just announced a brand-new wellness rule: mandatory 8 a.m. stretching and no coffee before noon.',
     roles: {
       student:
-        'You start with polite small talk, then gradually admit why you left town in such a hurry.',
+        'You are horrified and trying to stay polite while arguing why this rule will completely ruin the week.',
       teacher:
-        'You are the seatmate who listens sympathetically while hiding a minor secret of your own.',
+        'You are suspiciously happy about the new wellness policy and keep suggesting even more exhausting healthy habits.',
     },
     openingLine:
-      'They said ten minutes forty minutes ago. Are you heading somewhere urgent, or escaping somewhere?',
-    grammarFocus: 'Casual conversation, follow-up questions',
+      "Good morning! Isn't it amazing how much natural energy we have without coffee today?",
+    grammarFocus: 'Work routines, polite disagreement, modals',
   },
   {
-    id: 'professional-best-friend',
-    title: 'Job Interview: Professional Best Friend',
+    id: 'overpriced-trendy-restaurant',
+    title: 'The Overpriced Trendy Restaurant',
     setting:
-      'A sunlit café table where a wealthy eccentric is hiring a full-time, salaried best friend.',
+      'You just walked out of a trendy new restaurant where a tiny portion of soup was served on a wooden board for forty-five euros.',
     roles: {
       student:
-        'You are the top candidate pitching your loyalty, taste in snacks, and crisis management.',
+        'You feel completely robbed and want to vent about the menu, the tiny portions, and what you call a proper meal.',
       teacher:
-        'You run the interview with oddly specific hypotheticals, then invite the candidate to interview you.',
+        'You pretend to be a serious foodie defending the artistic experience and ask what they would actually eat instead.',
     },
     openingLine:
-      'Your references look promising, though I have to ask: how do you handle a midnight phone call?',
-    grammarFocus: 'Hypotheticals, self-presentation',
+      'Come on, you have to admit the foam on top of that single carrot looked impressive — right?',
+    grammarFocus: 'Describing food, past experiences, preferences',
   },
   {
-    id: 'museum-of-mild-regrets',
-    title: 'The Museum of Mild Regrets',
+    id: 'noisy-upstairs-neighbor',
+    title: 'The Upstairs Neighbor',
     setting:
-      'An understated gallery exhibiting everyday mistakes, bad haircuts, and abandoned hobbies.',
+      'Every evening at 11 p.m., the upstairs neighbor makes bizarre noises — moving heavy furniture, dropping marbles, and playing one loud trumpet note.',
     roles: {
       student:
-        'You are donating a prized personal item to the permanent collection and justifying its importance.',
+        'You have had enough and are sharing your funniest theories about what is happening upstairs and what to do about it.',
       teacher:
-        'You are the strict curator who only accepts regrets with genuine emotional subtlety.',
+        'You keep inventing ridiculously innocent explanations for the noise and ask how they normally deal with awkward neighbors.',
     },
     openingLine:
-      'We are running low on display cases. Why does this particular regret deserve a glass plinth?',
-    grammarFocus: 'Past reflection, justifying choices',
+      'Wait — did you say you heard a trumpet AND moving furniture at midnight? What on earth do you think they are doing up there?',
+    grammarFocus: 'Speculating (might, must, could), storytelling',
   },
   {
-    id: 'midnight-customs-ferry',
-    title: 'Midnight Customs on the Ferry',
+    id: 'phone-free-weekend',
+    title: 'The No-Phone Challenge',
     setting:
-      'A wooden inspection booth on a slow overnight ferry carrying two passengers and four suitcases.',
+      'A friend challenges you to give up your smartphone for a whole weekend — no maps, no chat apps, no scrolling — in exchange for a free dinner.',
     roles: {
       student:
-        'You are traveling with an absurdly heavy suitcase packed with completely innocent, eccentric items.',
+        'Talk freely about whether you could survive it, what you would miss most, and how much time you honestly spend on your phone.',
       teacher:
-        'You are the bored night inspector who finds every explanation slightly suspicious.',
+        'You claim life without a smartphone is pure freedom and playfully tease them about their screen habits.',
     },
     openingLine:
-      'Routine check. Could you tell me why your suitcase is humming softly in D minor?',
-    grammarFocus: 'Clarifying, improvising explanations',
+      'Be honest — if I took your phone right now until Sunday evening, how many hours would you actually survive?',
+    grammarFocus: 'Habits, conditionals (if / would), technology',
   },
   {
-    id: 'neighborhood-time-travel-board',
-    title: 'The Building Committee',
+    id: 'surviving-family-dinner',
+    title: 'Surviving Family Dinner',
     setting:
-      'A tidy apartment lobby where one tenant has clearly been borrowing furniture from the 1970s.',
+      'A big holiday family dinner is tomorrow — five hours around one table with loud relatives, too much food, and the same awkward questions every year.',
     roles: {
       student:
-        'You are defending your mysterious hallway renovations to the residents association.',
+        'Share your survival tips, the funniest or most awkward questions relatives ask, and how you smoothly change the subject.',
       teacher:
-        'You chair the committee and want quiet neighbors, matching paint, and a straight story.',
+        'You play a nervous friend who has never survived a huge family dinner and keeps asking for practical escape plans.',
     },
     openingLine:
-      'Nobody minds a potted plant, but an orange velvet payphone appeared on the third floor overnight.',
-    grammarFocus: 'Negotiating, polite disagreement',
+      "So what do you actually say when an uncle asks why you don't earn twice as much yet?",
+    grammarFocus: 'Giving tips, anecdotes, family traditions',
+  },
+  {
+    id: 'twenty-thousand-rule',
+    title: 'The 30-Day Money Rule',
+    setting:
+      'You unexpectedly won twenty thousand euros, with one silly rule: you cannot save it, and you must spend every cent within 30 days on fun things.',
+    roles: {
+      student:
+        'Pitch your dream spending plan (smart or slightly ridiculous) and explain why those choices would make you happy.',
+      teacher:
+        'You act as a nosy friend judging every purchase and suggesting tempting, terrible ways to blow the budget faster.',
+    },
+    openingLine:
+      "Twenty thousand euros, thirty days to spend it all, and no putting it in the bank — what's the very first thing you buy?",
+    grammarFocus: 'Second conditional, money, justifying choices',
+  },
+  {
+    id: 'friday-plans-sunday-reality',
+    title: 'Friday Plans vs. Sunday Reality',
+    setting:
+      'On Friday you swore you would wake up early, go to the gym, clean the apartment, and cook healthy meals. It is Sunday at 6 p.m. and none of that happened.',
+    roles: {
+      student:
+        'Confess how your big weekend plans usually turn into sofa time and snacks, and argue why doing nothing is actually healthy.',
+      teacher:
+        'You are playfully judgmental and brag about fake super-productive weekend habits while asking what went wrong.',
+    },
+    openingLine:
+      'So, how did the 7 a.m. run and the big apartment cleanup go this weekend?',
+    grammarFocus: 'Past simple vs. plans, routines, excuses',
+  },
+  {
+    id: 'suspiciously-cheap-flat',
+    title: 'The Suspiciously Cheap Flat',
+    setting:
+      'You are viewing a city-center apartment that costs half the normal rent. The catch: the bathroom door does not close, and the kitchen sits inside a closet.',
+    roles: {
+      student:
+        'You really want a cheap place in the center and are trying to decide whether these absurd flaws are worth the low rent.',
+      teacher:
+        'You are the overly cheerful landlord who calls every problem a charming vintage feature and pushes for a quick signature.',
+    },
+    openingLine:
+      "Ignore the tiny leak by the window — for this price in the city center, you won't find a better deal. What do you think?",
+    grammarFocus: 'Describing homes, asking questions, negotiating',
+  },
+  {
+    id: 'mildly-useful-superpower',
+    title: 'The Everyday Superpower',
+    setting:
+      'Over coffee, you invent a silly game: you can pick one small, ordinary superpower for daily life, like always hitting green lights or never forgetting names.',
+    roles: {
+      student:
+        'Choose or invent your favorite everyday superpower and explain how it would secretly improve your normal week.',
+      teacher:
+        'You argue for a rival silly superpower and try to find hilarious downsides to their choice.',
+    },
+    openingLine:
+      'Forget flying or invisibility — if you could have one small superpower just for normal weekday life, what would you pick?',
+    grammarFocus: 'Hypotheticals, explaining reasons, everyday life',
   },
 ];
