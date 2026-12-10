@@ -93,8 +93,8 @@ describe('content decks', () => {
       expect(getScene(id).id).toBe(id);
     }
 
-    expect(dealt.dealtCards).toHaveLength(28);
-    expect(new Set(dealt.dealtCards.map((c) => c.cardId)).size).toBe(28);
+    expect(dealt.dealtCards).toHaveLength(30);
+    expect(new Set(dealt.dealtCards.map((c) => c.cardId)).size).toBe(30);
 
     const rounds: RoundNumber[] = [1, 2, 3, 4, 5];
     for (const round of rounds) {

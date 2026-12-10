@@ -90,9 +90,13 @@ export const dealGameContent = (
   roomCode: string,
   random: () => number = Math.random,
 ): DealtGameContent => {
+  const totalPerRole = Object.values(CARDS_PER_ROUND).reduce(
+    (sum, count) => sum + count,
+    0,
+  );
   const pickedScenes = shuffle(SCENES, random).slice(0, 5);
-  const pickedStudent = shuffle(STUDENT_CONTRABAND, random).slice(0, 14);
-  const pickedTeacher = shuffle(TEACHER_CONTRABAND, random).slice(0, 14);
+  const pickedStudent = shuffle(STUDENT_CONTRABAND, random).slice(0, totalPerRole);
+  const pickedTeacher = shuffle(TEACHER_CONTRABAND, random).slice(0, totalPerRole);
   const pickedEmbargo = shuffle(EMBARGO_SETS, random).slice(0, 3);
   const pickedFinale = shuffle(FINALE_PROMPTS, random)[0];
 

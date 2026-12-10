@@ -121,9 +121,9 @@ describe('localRoomApi', () => {
 
       const teacherView = await api.getRoom(created.snapshot.room.code, 'teacher');
       const studentView = await api.getRoom(created.snapshot.room.code, 'student');
-      expect(teacherView?.cards).toHaveLength(2);
+      expect(teacherView?.cards).toHaveLength(3);
       expect(teacherView?.cards.every((c) => c.ownerRole === 'teacher')).toBe(true);
-      expect(studentView?.cards).toHaveLength(2);
+      expect(studentView?.cards).toHaveLength(3);
       expect(studentView?.cards.every((c) => c.ownerRole === 'student')).toBe(true);
 
       // Unsubscribing student broadcasts leave -> teacher sees partner offline

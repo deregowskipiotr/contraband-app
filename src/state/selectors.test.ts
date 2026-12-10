@@ -53,7 +53,7 @@ describe('selectors', () => {
     expect(selectIsReading(studentView)).toBe(true);
     expect(selectCurrentScene(studentView)?.id).toBe(state.room.sceneIds[0]);
     expect(selectFinalePrompt(studentView)?.id).toBe(state.room.finalePromptId);
-    expect(selectMyCardsForRound(studentView)).toHaveLength(2);
+    expect(selectMyCardsForRound(studentView)).toHaveLength(3);
     expect(selectMyCallsLeft(studentView)).toBe(4);
     expect(selectCanCallInspection(studentView)).toBe(false); // reading, not running
     expect(selectScoreMultiplier(studentView)).toBe(1);

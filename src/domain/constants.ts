@@ -23,7 +23,7 @@ export const CALL_LIMITS: Record<Role, number> = {
 };
 
 export const CARDS_PER_ROUND: Record<RoundNumber, number> = {
-  1: 2,
+  1: 3,
   2: 3,
   3: 3,
   4: 3,

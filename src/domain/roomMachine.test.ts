@@ -134,9 +134,9 @@ describe('roomMachine', () => {
     const teacherVisible = filterVisibleCards(state.room, state.cards, 'teacher');
     const studentVisible = filterVisibleCards(state.room, state.cards, 'student');
 
-    expect(teacherVisible).toHaveLength(2);
+    expect(teacherVisible).toHaveLength(3);
     expect(teacherVisible.every((c) => c.ownerRole === 'teacher' && c.roundNumber === 1)).toBe(true);
-    expect(studentVisible).toHaveLength(2);
+    expect(studentVisible).toHaveLength(3);
     expect(studentVisible.every((c) => c.ownerRole === 'student' && c.roundNumber === 1)).toBe(true);
   });
 
